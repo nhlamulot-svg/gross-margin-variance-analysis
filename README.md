@@ -12,25 +12,25 @@ Management needed clear visibility into which product lines were compressing ove
 
 ## 3. Data Preparation & Financial Logic
 Raw transactional retail data (9,994 order lines) was cleaned and modeled in Power Query and DAX using standard Management Accounting principles:
-Data Cleansing (Power Query): Standardized regional currency and date formats, verified numeric precision across sales, profit, and discount fields, and derived unit cost baselines (`Actual Cost = Sales - Profit`).
-Core DAX Measures:
+* **Data Cleansing (Power Query): **Standardized regional currency and date formats, verified numeric precision across sales, profit, and discount fields, and derived unit cost baselines (`Actual Cost = Sales - Profit`).
+  
+### Core DAX Measures:
 Financial Metric
 Accounting Purpose
 DAX Implementation
 Total Revenue
-Top-line net sales recognized
+Top-line net sales recognised
 `SUM('Sample - Superstore'[Sales])`
-Total Actual Cost
-Direct Cost of Goods Sold (COGS)
+* **Total Actual Cost - Direct Cost of Goods Sold (COGS):
 `SUM('Sample - Superstore'[Sales]) - SUM('Sample - Superstore'[Profit])`
-Actual Gross Margin %
-Overall gross profitability ratio
+
+* **Actual Gross Margin % - Overall gross profitability ratio:
 `DIVIDE([Total Revenue] - [Total Actual Cost], [Total Revenue], 0)`
-Cost Variance
-Standard cost benchmark vs. actual cost (`+` Favorable / `-` Unfavorable)
+
+* **Cost Variance - Standard cost benchmark vs. actual cost (`+` Favorable / `-` Unfavorable)
 `SUMX('Sample - Superstore', ('Sample - Superstore'[Sales] - 'Sample - Superstore'[Profit]) * (SWITCH('Sample - Superstore'[Category], "Furniture", 94/100, "Technology", 103/100, 98/100) - 1))`
-Discount Erosion
-Pre-discount gross revenue sacrificed via promotional markdowns
+
+* **Discount Erosion - Pre-discount gross revenue sacrificed via promotional markdowns
 `SUMX('Sample - Superstore', DIVIDE('Sample - Superstore'[Sales], 1 - 'Sample - Superstore'[Discount], 0) - 'Sample - Superstore'[Sales])`
 
 ## 4. Key Financial Insights & Management Commentary

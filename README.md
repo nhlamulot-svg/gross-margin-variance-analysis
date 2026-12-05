@@ -1,7 +1,7 @@
-Gross Margin & Cost-Volume-Profit (CVP) Variance Analysis
-![Power BI] (https://shields.io)
-![DAX] (https://shields.io)
-![Domain](https://shields.io) 
+# Gross Margin & Cost-Volume-Profit (CVP) Variance Analysis 
+![Power BI](https://shields.io)
+![Dax](https://shields.io)
+![Management Accounting](https://shields.io)
 
 ## 1. Executive Summary & Business Problem
 Across $2.30M in total revenue and $2.01M in direct actual costs, overall gross margin stood at 12.47%. However, underlying product performance revealed a -$34.62K (Unfavorable) total cost variance and $567K in gross revenue lost to customer discounting.
